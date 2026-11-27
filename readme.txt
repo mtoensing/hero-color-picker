@@ -19,8 +19,6 @@ Features:
 - Two color controls: `Background Color` and `Font Color`
 - On-demand color pickers in compact dropdown popovers
 - Live preview of both colors together directly in the sidebar
-- Applies selected colors to the editor post summary area for a closer backend preview
-- Removes the featured image preview outline while a custom background color is active
 - Accessibility check for `WCAG AAA Normal Text` with `PASS` / `FAILED` status
 - Panel is shown only while editing posts (`post`), not in template editing contexts
 - Adds a core-like posts list view `Hero Background` to show only posts with a custom hero background color
@@ -68,6 +66,9 @@ Important template setup:
 1. Hero Color Picker sidebar panel with background color, font color, live preview, and WCAG status.
 
 == Changelog ==
+= Unreleased =
+* Keep color previews in the plugin panel without modifying internal Core inspector markup.
+
 = 1.0.20 =
 * Apply the selected hero font color to links inside `.hero-colored`, including common link states.
 

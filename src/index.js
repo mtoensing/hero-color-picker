@@ -17,56 +17,6 @@ const FONT_META_KEY = 'hero_color_picker_font_color';
 const AAA_NORMAL_TEXT_MIN_CONTRAST = 7;
 const FAQ_URL =
 	'https://wordpress.org/plugins/hero-color-picker/#how%20do%20i%20add%20the%20%60hero-colored%60%20css%20class%20in%20templates%3F';
-const { useEffect } = window.wp.element;
-
-function applyEditorPostSummaryColors( backgroundColor, textColor ) {
-	if ( typeof document === 'undefined' ) {
-		return;
-	}
-
-	const summaryElements = document.querySelectorAll( '.editor-post-summary' );
-
-	summaryElements.forEach( ( summaryElement ) => {
-		if ( backgroundColor ) {
-			summaryElement.style.setProperty(
-				'background-color',
-				backgroundColor,
-				'important'
-			);
-		} else {
-			summaryElement.style.removeProperty( 'background-color' );
-		}
-
-		if ( textColor ) {
-			summaryElement.style.setProperty( 'color', textColor, 'important' );
-		} else {
-			summaryElement.style.removeProperty( 'color' );
-		}
-	} );
-}
-
-function applyEditorFeaturedImageOutlineOverride( backgroundColor ) {
-	if ( typeof document === 'undefined' ) {
-		return;
-	}
-
-	const featuredImagePreviewElements = document.querySelectorAll(
-		'.editor-post-featured-image__preview'
-	);
-
-	featuredImagePreviewElements.forEach( ( featuredImagePreviewElement ) => {
-		if ( backgroundColor ) {
-			featuredImagePreviewElement.style.setProperty(
-				'outline',
-				'none',
-				'important'
-			);
-		} else {
-			featuredImagePreviewElement.style.removeProperty( 'outline' );
-		}
-	} );
-}
-
 function hexToRgb( hexColor ) {
 	if ( typeof hexColor !== 'string' ) {
 		return null;
@@ -222,24 +172,6 @@ function HeroColorPickerPanel() {
 			statusType = 'error';
 		}
 	}
-
-	useEffect( () => {
-		if ( postType !== 'post' ) {
-			applyEditorPostSummaryColors( '', '' );
-			applyEditorFeaturedImageOutlineOverride( '' );
-			return;
-		}
-
-		applyEditorPostSummaryColors( backgroundValue, fontValue );
-		applyEditorFeaturedImageOutlineOverride( backgroundValue );
-	}, [ backgroundValue, fontValue, postType ] );
-
-	useEffect( () => {
-		return () => {
-			applyEditorPostSummaryColors( '', '' );
-			applyEditorFeaturedImageOutlineOverride( '' );
-		};
-	}, [] );
 
 	if ( postType !== 'post' ) {
 		return null;
